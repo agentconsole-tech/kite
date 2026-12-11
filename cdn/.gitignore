@@ -1,0 +1,8 @@
+# Binaries are uploaded to the CDN, not committed to this repository.
+*
+!.gitignore
+!README.md
+!*.sh
+!**/
+!**/.gitkeep
+!checksums.txt

@@ -1,0 +1,24 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:mongodb",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "cors|src/index.ts:amber",
+    "open_route|src/notes.routes.ts:amber"
+  ],
+  "nodes": [
+    "service:root",
+    "store:mongodb"
+  ],
+  "routes": {
+    "service:root": [
+      "DELETE /:id",
+      "GET /",
+      "POST /"
+    ]
+  }
+}

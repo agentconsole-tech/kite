@@ -1,0 +1,11 @@
+[package]
+name = "agent-core"
+version = "0.1.0"
+edition = "2021"
+description = "Domain types for the agent workspace: Project, Chat, Turn, Block, AgentEvent. No I/O, no storage, no processes."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde_json = "1"
+

@@ -1,0 +1,17 @@
+[package]
+name = "codegraph-query"
+version = "0.1.0"
+edition = "2021"
+description = "Query and analysis engine for Kite's code graph."
+
+[dependencies]
+codegraph-core = { path = "../core" }
+codegraph-store = { path = "../store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+
+[dev-dependencies]
+codegraph-index = { path = "../index" }
+codegraph-registry = { path = "../registry" }
+tempfile = "3"

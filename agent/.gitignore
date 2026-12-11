@@ -1,0 +1,7 @@
+/target
+.DS_Store
+
+# Raw CLI recordings before sanitizing. They contain your home path, plugin
+# list and memory paths. Record as *.raw.jsonl, sanitize into
+# claude-<version>-<case>.jsonl (tracked), then delete the raw file.
+providers/tests/fixtures/*.raw.jsonl

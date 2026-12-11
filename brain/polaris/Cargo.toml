@@ -1,0 +1,9 @@
+[package]
+name = "polaris"
+version = "0.1.0"
+edition = "2024"
+description = "Just the PolarisDB client - opening a local vector collection and proving it can insert/search. See lib.rs for why this exists alongside sqlite instead of replacing it."
+
+[dependencies]
+polarisdb = "0.1"
+anyhow = "1"

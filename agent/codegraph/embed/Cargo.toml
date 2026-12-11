@@ -1,0 +1,36 @@
+[package]
+name = "codegraph-embed"
+version = "0.1.0"
+edition = "2021"
+description = "Embedding pipeline and hybrid retrieval for Kite's code graph."
+
+[features]
+default = []
+semantic = [
+    "dep:fastembed",
+    "dep:ureq",
+    "dep:sha2",
+    "dep:zip",
+    "dep:flate2",
+    "dep:tar",
+    "dep:sysinfo",
+]
+
+[dependencies]
+codegraph-core = { path = "../core" }
+codegraph-store = { path = "../store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+fastembed = { version = "4", default-features = false, features = ["ort-load-dynamic", "hf-hub-rustls-tls"], optional = true }
+ureq = { version = "2.9", features = ["tls"], optional = true }
+sha2 = { version = "0.10", optional = true }
+zip = { version = "2", default-features = false, features = ["deflate"], optional = true }
+flate2 = { version = "1", optional = true }
+tar = { version = "0.4", optional = true }
+sysinfo = { version = "0.30", optional = true }
+
+[dev-dependencies]
+codegraph-index = { path = "../index" }
+codegraph-registry = { path = "../registry" }
+tempfile = "3"

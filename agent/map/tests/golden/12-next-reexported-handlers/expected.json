@@ -1,0 +1,17 @@
+{
+  "edges": [],
+  "findings": [
+    "open_route|app/api/upload/route.js:amber"
+  ],
+  "nodes": [
+    "service:root"
+  ],
+  "routes": {
+    "service:root": [
+      "GET /api/auth/*nextauth",
+      "POST /api/auth/*nextauth",
+      "POST /api/upload",
+      "PUT /api/upload"
+    ]
+  }
+}

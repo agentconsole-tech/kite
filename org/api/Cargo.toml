@@ -1,0 +1,21 @@
+[package]
+name = "org-api"
+version = "0.1.0"
+edition = "2021"
+description = "Local control API: line-delimited JSON over a private Unix socket, authorized by run tokens."
+
+[dependencies]
+libc = "0.2"
+org-core = { path = "../core" }
+org-engine = { path = "../engine" }
+tokio = { version = "1", features = ["net", "io-util", "rt", "macros", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+# The webhook listener (127.0.0.1 only).
+axum = "0.8"
+
+[dev-dependencies]
+org-store = { path = "../store" }
+async-trait = "0.1"
+tokio = { version = "1", features = ["full"] }

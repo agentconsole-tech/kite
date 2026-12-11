@@ -1,0 +1,27 @@
+[package]
+name = "kite-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "Kite's MCP server for agents (stdio). Forwards tool calls to org-api over a Unix socket."
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "kite-mcp"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+org-core = { path = "../core" }
+org-store = { path = "../store" }
+org-engine = { path = "../engine" }
+org-api = { path = "../api" }
+async-trait = "0.1"
+agent-core = { path = "../../agent/core" }
+agent-store = { path = "../../agent/store" }
+agent-supervisor = { path = "../../agent/supervisor" }
+agent-runtime = { path = "../../agent/runtime" }
+tokio = { version = "1", features = ["full"] }

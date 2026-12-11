@@ -1,0 +1,120 @@
+[package]
+name         = "lapce-app"
+description  = "Lapce's UI, on GPUI"
+license      = { workspace = true }
+version      = { workspace = true }
+authors      = { workspace = true }
+edition      = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+lapce-core  = { workspace = true }
+lapce-rpc   = { workspace = true }
+lapce-proxy = { workspace = true }
+
+alacritty_terminal = { workspace = true }
+anyhow             = { workspace = true }
+crossbeam-channel  = { workspace = true }
+futures            = "0.3"
+flate2             = { workspace = true }
+im                 = { workspace = true }
+thiserror          = { workspace = true }
+include_dir        = { workspace = true }
+indexmap           = { workspace = true }
+itertools          = { workspace = true }
+lsp-types          = { workspace = true }
+notify             = { workspace = true }
+once_cell          = { workspace = true }
+parking_lot        = { workspace = true }
+serde              = { workspace = true, features = ["derive"] }
+serde_json         = { workspace = true }
+strum              = { workspace = true }
+strum_macros       = { workspace = true }
+tar                = { workspace = true }
+toml               = { workspace = true }
+toml_edit          = { workspace = true }
+tracing            = { workspace = true }
+url                = { workspace = true }
+base64             = { version = "0.21.7" }
+config             = { version = "=0.13.4", default-features = false, features = ["toml"] }
+structdesc         = { git = "https://github.com/lapce/structdesc", rev = "bb56969f22fdb2c2d6c03f158fd4a2bdc983b659" }
+# Floem's color type, used unchanged by the config code (decision D18); converted to gpui::Hsla
+# only when rendering.
+peniko             = { version = "0.4" }
+schemars           = "1"
+# Floem's API on GPUI (decision D22): engine, text shim, reactive bridge, keyboard, pointer
+floem              = { package = "floem-gpui", path = "../floem-gpui" }
+regex              = { workspace = true }
+pulldown-cmark     = { version = "0.11.0" }
+percent-encoding   = "2.3"
+# Editor engine (Phase 5) deps used directly by lapce-app code
+kurbo              = "0.11.2"
+lapce-xi-rope      = { workspace = true }
+floem-editor-core  = { workspace = true }
+smallvec           = { workspace = true }
+unicode-linebreak  = "0.1.5"
+unicode-segmentation = "1.12"
+floem_reactive     = { git = "https://github.com/lapce/floem", rev = "31fa8f444c37f4c314f47d88c23ffdbc25f2ab53" }
+open               = "5.1.4"
+smol_str           = "0.2"
+bitflags           = "2"
+
+backtrace          = { workspace = true }
+chrono             = { workspace = true }
+clap               = { workspace = true }
+globset            = { workspace = true }
+interprocess       = { workspace = true }
+rayon              = { workspace = true }
+reqwest            = { workspace = true }
+semver             = { workspace = true }
+tempfile           = { workspace = true }
+tracing-log        = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender   = { workspace = true }
+zstd               = { workspace = true }
+Inflector          = { version = "0.11.4" }
+unicode-width      = { version = "0.1.13" }
+nucleo             = { version = "0.5.0" }
+bytemuck           = { version = "1.22.0" }
+sha2               = { version = "0.10.8" }
+zip                = { version = "0.6.6", default-features = false, features = ["deflate"] }
+
+# GPUI: crates.io snapshot of Zed's GPUI, pinned exactly (decision D1). Bump only in dedicated PRs.
+gpui          = { package = "gpui-pre", version = "=0.3.12" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit"] }
+gpui-component = { version = "=0.10.0" }
+image         = { version = "0.25", default-features = false, features = ["png"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Headless text system for tests (MacPlatform must be built on the main thread; this need not)
+gpui_apple = { package = "gpui-pre-apple", version = "=0.3.12", features = ["font-kit"] }
+fs_extra   = "1.2.0"
+dmg        = "0.1.1"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+workspace = true
+features  = ["Win32_Foundation", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["wayland", "x11"] }
+
+[features]
+default        = ["updater", "vendored-fonts", "runtime-shaders", "serde"]
+portable       = ["lapce-core/portable"]
+updater        = []
+# Keeps the copied Floem engine's `cfg_attr(feature = "serde", ..)` lines verbatim (Floem is built
+# with this feature in Lapce, e.g. for `editor.render-whitespace` in settings).
+serde          = []
+# Ship DejaVu Sans / Sans Mono inside the binary.
+vendored-fonts = []
+# Compile Metal shaders at startup instead of build time. Needed on macOS machines without full
+# Xcode (Command Line Tools only). Release builds on a machine with Xcode can disable it.
+runtime-shaders = ["gpui_platform/runtime_shaders"]
+# Offscreen frame capture for visual-regression checks (parity strategy Layer 3, decision D10):
+# `LAPCE_GPUI_SNAPSHOT=out.png cargo run --bin lapce --features lapce-app/visual-tests`
+visual-tests = ["gpui/test-support", "gpui_platform/test-support", "dep:image"]
+
+[dev-dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.12", features = ["test-support"] }
+tempfile   = { workspace = true }
+serde_json = { workspace = true }

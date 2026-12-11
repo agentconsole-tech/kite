@@ -1,0 +1,43 @@
+[package]
+name = "org-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Org engine: orchestrator (wake → admit → checkout → worktree → run), turn results, Board actions with process effects."
+
+[features]
+default = []
+# Builds the optional ONNX semantic backend in `codegraph-embed`.
+semantic = ["codegraph-embed/semantic"]
+
+[dependencies]
+org-core = { path = "../core" }
+org-store = { path = "../store" }
+agent-core = { path = "../../agent/core" }
+# Provider names and model lists for the agent setup check (runtime_exec.rs).
+agent-providers = { path = "../../agent/providers" }
+agent-store = { path = "../../agent/store" }
+agent-runtime = { path = "../../agent/runtime" }
+agent-skills = { path = "../../agent/skills" }
+agent-map = { path = "../../agent/map" }
+codegraph-workspace = { path = "../../agent/codegraph/workspace" }
+codegraph-core = { path = "../../agent/codegraph/core" }
+codegraph-store = { path = "../../agent/codegraph/store" }
+codegraph-index = { path = "../../agent/codegraph/index" }
+codegraph-embed = { path = "../../agent/codegraph/embed" }
+codegraph-map = { path = "../../agent/codegraph/map" }
+codegraph-query = { path = "../../agent/codegraph/query" }
+codegraph-registry = { path = "../../agent/codegraph/registry" }
+sysinfo = "0.30"
+async-trait = "0.1"
+tokio = { version = "1", features = ["sync", "rt", "macros", "time", "process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+# Attachments: content hash (file name in the assets folder) and image previews.
+sha2 = "0.10"
+base64 = "0.22"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

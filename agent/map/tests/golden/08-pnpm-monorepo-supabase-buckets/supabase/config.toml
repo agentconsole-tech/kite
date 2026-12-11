@@ -1,0 +1,5 @@
+[storage.buckets.logos]
+public = true
+
+[storage.buckets.docs]
+public = false

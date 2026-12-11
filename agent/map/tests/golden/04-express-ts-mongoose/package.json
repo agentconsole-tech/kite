@@ -1,0 +1,12 @@
+{
+  "name": "notes",
+  "private": true,
+  "dependencies": {
+    "express": "5.0.0",
+    "mongoose": "8.0.0",
+    "cors": "2.8.5"
+  },
+  "devDependencies": {
+    "typescript": "5.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "agent-terminal"
+version = "0.1.0"
+edition = "2021"
+description = "PTY-backed shells for the Agents page terminal pane: supervised, UTF-8-safe streaming, scrollback replay."
+
+[dependencies]
+agent-supervisor = { path = "../supervisor" }
+portable-pty = "0.9"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

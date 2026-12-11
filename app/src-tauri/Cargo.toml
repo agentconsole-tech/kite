@@ -1,0 +1,79 @@
+[package]
+name = "app"
+version = "0.19.1"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+# Builds the optional ONNX semantic backend (runtime + model managers).
+semantic = ["org-engine/semantic"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-fs = "2.5.1"
+tauri-plugin-shell = "2.3.5"
+tauri-plugin-dialog = "2"
+
+# Agent workspace engines — see ../../agent (imported by path, Tauri-free)
+agent-core = { path = "../../agent/core" }
+agent-store = { path = "../../agent/store" }
+agent-supervisor = { path = "../../agent/supervisor" }
+agent-providers = { path = "../../agent/providers" }
+agent-runtime = { path = "../../agent/runtime" }
+agent-terminal = { path = "../../agent/terminal" }
+agent-skills = { path = "../../agent/skills" }
+
+# Brain (chat, memory, reminders) — see ../../brain. Voice/STT is
+# NOT linked: it runs as a bundled sidecar process (see src/voice.rs) so the
+# Moonshine model and ONNX Runtime stay out of the app's binary.
+brain-runtime = { path = "../../brain/runtime" }
+llm = { path = "../../brain/llm" }
+# Org engine (orgs, agents, tasks, approvals, budgets, Ledger) — see ../../org.
+# Bound in src/org.rs; kite-mcp is served by this executable with --kite-mcp.
+org-core = { path = "../../org/core" }
+org-store = { path = "../../org/store" }
+org-engine = { path = "../../org/engine" }
+org-api = { path = "../../org/api" }
+org-connect = { path = "../../org/connect" }
+kite-mcp = { path = "../../org/mcp" }
+# The kite CLI, also served by this executable with --kite (e.g. Kite --kite task list).
+org-cli = { path = "../../org/cli" }
+async-trait = "0.1"
+uuid = "1"
+anyhow = "1"
+
+# HTTP (voice model download), async runtime, time, encoding
+reqwest = { version = "0.12", features = ["json", "cookies", "gzip", "brotli", "deflate", "rustls-tls", "http2", "stream"] }
+tokio = { version = "1", features = ["full"] }
+chrono = "0.4"
+base64 = "0.22"
+futures-util = "0.3"
+# Structured logs (src/logging.rs) + secret redaction (src/redact.rs)
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+tracing-appender = "0.2"
+regex = "1"
+
+# Updater
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-notification = "2"
+

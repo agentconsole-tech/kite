@@ -1,0 +1,16 @@
+[package]
+name = "memory"
+version = "0.1.0"
+edition = "2024"
+description = "Human-ish layered memory (episodic/semantic/procedural/working) for Brain. Pure domain + storage logic — no LLM dependency, no knowledge of pipeline/llm crates. Storage is pluggable; nothing here is tied to a real DB yet, that comes later."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+tokio = { version = "1", features = ["sync"] }
+async-trait = "0.1"
+anyhow = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

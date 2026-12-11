@@ -1,0 +1,7 @@
+# api-client — the HTTP engine Kite's connectors use (`org/connect` calls
+# `api_http::send_request`), as plain Rust libraries with no Tauri.
+# The API client UI and its other engines (auth, realtime, mock, importers,
+# search) were removed on 2026-12-11; only `http` and its `json` helper remain.
+[workspace]
+resolver = "2"
+members = ["json", "http"]

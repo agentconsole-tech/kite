@@ -1,0 +1,17 @@
+[package]
+name = "org-core"
+version = "0.1.0"
+edition = "2021"
+description = "Org types and pure business rules: state machines, org tree, budgets, approvals, review policy. No I/O."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+# Answer patterns from agents: linear-time matching, so no sandbox is needed.
+regex = "1"
+# Webhook signatures (HMAC-SHA256), computed here so the checks stay pure.
+sha2 = "0.10"
+# Recurrence (schedules): the same DST-safe math as Kite's Scheduler. Types only, no I/O.
+agent-core = { path = "../../agent/core" }

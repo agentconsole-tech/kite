@@ -1,0 +1,25 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:redis",
+      "imported"
+    ],
+    [
+      "service:root",
+      "vendor:stripe",
+      "imported"
+    ]
+  ],
+  "findings": [],
+  "nodes": [
+    "service:root",
+    "store:redis",
+    "vendor:stripe"
+  ],
+  "routes": {
+    "service:root": [
+      "POST /charge"
+    ]
+  }
+}

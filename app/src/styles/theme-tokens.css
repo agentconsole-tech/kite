@@ -1,0 +1,68 @@
+/* GitBook-style theme tokens — the app's palette source of truth.
+   globals.css maps Kite's --hd-* tokens (and so every Tailwind color
+   utility) onto these. data-theme="light|dark" on <html> picks the set. */
+
+:root {
+  --gb-bg: #ffffff;
+  --gb-surface: #f6f6f7;
+  --gb-surface-2: #eeeef0;
+  --gb-border: #e4e4e7;
+  --gb-border-strong: #d4d4d8;
+  --gb-text: #1c1c1f;
+  --gb-text-2: #3f3f46;
+  --gb-muted: #71717a;
+  --gb-accent: #d9541a;
+  --gb-accent-hover: #c2410c;
+  --gb-accent-soft: #fdf0e8;
+  --gb-on-accent: #ffffff;
+  --gb-code-bg: #f6f6f7;
+  --gb-tok-key: #b4430f;
+  --gb-tok-str: #15803d;
+  --gb-tok-num: #1d4ed8;
+  --gb-tok-lit: #7c3aed;
+  --gb-info: #2563eb;
+  --gb-info-bg: #eff5ff;
+  --gb-warning: #b45309;
+  --gb-warning-bg: #fff8eb;
+  --gb-danger: #dc2626;
+  --gb-danger-bg: #fef2f2;
+  --gb-success: #15803d;
+  --gb-success-bg: #effdf3;
+  --gb-post: #16a34a;
+  --gb-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+
+  --gb-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --gb-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --gb-bg: #222222;
+  --gb-surface: #1b1b1b;
+  --gb-surface-2: #2b2b2b;
+  --gb-border: #333333;
+  --gb-border-strong: #444444;
+  --gb-text: #ededed;
+  --gb-text-2: #d4d4d4;
+  --gb-muted: #a1a1a1;
+  --gb-accent: #f6793a;
+  --gb-accent-hover: #ff8b4f;
+  --gb-accent-soft: #3a2a20;
+  --gb-on-accent: #ffffff;
+  --gb-code-bg: #1a1a1a;
+  --gb-tok-key: #f6a06e;
+  --gb-tok-str: #8bd5a0;
+  --gb-tok-num: #8ab4ff;
+  --gb-tok-lit: #c4a5ff;
+  --gb-info: #79a7ff;
+  --gb-info-bg: #1f2633;
+  --gb-warning: #f3b35a;
+  --gb-warning-bg: #332a1c;
+  --gb-danger: #ff7b72;
+  --gb-danger-bg: #3a2524;
+  --gb-success: #6fd08c;
+  --gb-success-bg: #1f2e24;
+  --gb-post: #4ade80;
+  --gb-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}

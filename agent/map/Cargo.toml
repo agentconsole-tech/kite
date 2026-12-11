@@ -1,0 +1,10 @@
+[package]
+name = "agent-map"
+version = "0.1.0"
+edition = "2021"
+description = "Map engine: a deterministic repo scan into services, data stores and vendors with source anchors, written to a repo's Kite state folder (map.json)."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"

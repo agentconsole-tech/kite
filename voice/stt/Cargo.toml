@@ -1,0 +1,9 @@
+[package]
+name = "stt"
+version = "0.1.0"
+edition = "2024"
+description = "Local speech-to-text. `Transcriber` is the plug-and-play contract (mirrors llm::LlmClient); `MoonshineTranscriber` is the one implementation today, running Moonshine Base in-process via transcribe-rs's ONNX Runtime engine — no Python runtime, no external API server, no cmake build."
+
+[dependencies]
+anyhow = "1"
+transcribe-rs = { version = "0.3", default-features = false, features = ["onnx", "ort-coreml"] }

@@ -1,0 +1,14 @@
+{"type":"thread.started","thread_id":"t-tool"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"bash -lc ls","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"bash -lc ls","aggregated_output":"docs\nsdk\n","exit_code":0,"status":"completed"}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"bash -lc false","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"bash -lc false","aggregated_output":"","exit_code":1,"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"file_change","changes":[{"path":"src/a.rs","kind":"update"},{"path":"src/b.rs","kind":"add"}],"status":"completed"}}
+{"type":"item.started","item":{"id":"item_4","type":"mcp_tool_call","server":"kite","tool":"task_get","arguments":{"id":"KIT-1"},"result":null,"error":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_4","type":"mcp_tool_call","server":"kite","tool":"task_get","arguments":{"id":"KIT-1"},"result":{"content":[{"type":"text","text":"a task"}],"structured_content":null},"error":null,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_5","type":"mcp_tool_call","server":"kite","tool":"app_run","arguments":{},"result":null,"error":{"message":"The Board said no"},"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_6","type":"web_search","query":"codex docs"}}
+{"type":"item.completed","item":{"id":"item_7","type":"todo_list","items":[{"text":"Look","completed":true}]}}
+{"type":"item.completed","item":{"id":"item_8","type":"agent_message","text":"Done."}}
+{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":0,"output_tokens":5,"reasoning_output_tokens":0}}

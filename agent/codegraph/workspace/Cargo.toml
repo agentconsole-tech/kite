@@ -1,0 +1,8 @@
+[package]
+name = "codegraph-workspace"
+version = "0.1.0"
+edition = "2021"
+description = "Repository discovery for Kite's code intelligence and task workspaces."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

@@ -1,0 +1,43 @@
+[package]
+name         = "floem-gpui"
+version      = "0.1.0"
+edition      = { workspace = true }
+license      = "Apache-2.0 AND MIT"
+description  = "The subset of Floem's API that Lapce's non-view code uses, implemented on GPUI (decision D22). lapce-app depends on it as `floem`."
+
+[dependencies]
+gpui               = { package = "gpui-pre", version = "=0.3.12" }
+floem_reactive     = { git = "https://github.com/lapce/floem", rev = "31fa8f444c37f4c314f47d88c23ffdbc25f2ab53" }
+floem-editor-core  = { workspace = true }
+peniko             = { version = "0.4", features = ["serde"] }
+kurbo              = "0.11.2"
+lapce-xi-rope      = { workspace = true }
+smallvec           = { workspace = true }
+unicode-linebreak  = "0.1.5"
+unicode-segmentation = "1.12"
+futures            = "0.3"
+crossbeam-channel  = { workspace = true }
+tracing            = { workspace = true }
+bitflags           = "2"
+strum              = { workspace = true }
+strum_macros       = { workspace = true }
+smol_str           = "0.2"
+serde              = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Headless text system for tests (MacPlatform must be built on the main thread; this need not)
+gpui_apple = { package = "gpui-pre-apple", version = "=0.3.12", features = ["font-kit"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit"] }
+
+[features]
+default = ["serde", "runtime-shaders"]
+# Compile Metal shaders at startup (machines with Command Line Tools only, like lapce-app)
+runtime-shaders = ["gpui_apple/runtime_shaders"]
+# Keeps the copied Floem engine's `cfg_attr(feature = "serde", ..)` lines verbatim.
+serde   = []
+
+[dev-dependencies]
+gpui           = { package = "gpui-pre", version = "=0.3.12", features = ["test-support"] }
+crossbeam-channel = { workspace = true }

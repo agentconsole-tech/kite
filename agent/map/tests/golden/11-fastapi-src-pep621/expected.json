@@ -1,0 +1,28 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:mongodb",
+      "declared"
+    ],
+    [
+      "service:root",
+      "store:postgres",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "open_route|src/svc/api.py:amber"
+  ],
+  "nodes": [
+    "service:root",
+    "store:mongodb",
+    "store:postgres"
+  ],
+  "routes": {
+    "service:root": [
+      "GET /a",
+      "PATCH /a/{id}"
+    ]
+  }
+}

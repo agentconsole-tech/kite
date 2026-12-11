@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import './theme-tokens.css';
+
+/* ── Register theme tokens as CSS variable references ── */
+@theme inline {
+  --color-background: var(--hd-background);
+  --color-foreground: var(--hd-foreground);
+  --color-muted: var(--hd-muted);
+  --color-muted-foreground: var(--hd-muted-foreground);
+  --color-border: var(--hd-border);
+  --color-border-bright: var(--hd-border-bright);
+  --color-surface: var(--hd-surface);
+  --color-surface-hover: var(--hd-surface-hover);
+  --color-surface-active: var(--hd-surface-active);
+  --color-accent: var(--hd-accent);
+  --color-accent-muted: var(--hd-accent-muted);
+  --color-accent-foreground: var(--hd-accent-foreground);
+  --color-accent-subtle: var(--hd-accent-subtle);
+  --color-success: var(--hd-success);
+  --color-warning: var(--hd-warning);
+  --color-error: var(--hd-error);
+  --color-info: var(--hd-info);
+  --color-method-get: var(--hd-method-get);
+  --color-method-post: var(--hd-method-post);
+  --color-method-put: var(--hd-method-put);
+  --color-method-patch: var(--hd-method-patch);
+  --color-method-delete: var(--hd-method-delete);
+  --color-method-head: var(--hd-method-head);
+  --color-method-options: var(--hd-method-options);
+  --color-syntax-key: var(--hd-syntax-key);
+  --color-syntax-string: var(--hd-syntax-string);
+  --color-syntax-number: var(--hd-syntax-number);
+  --color-syntax-bool: var(--hd-syntax-bool);
+  --color-syntax-null: var(--hd-syntax-null);
+  --font-sans: var(--gb-font-sans);
+  --font-mono: var(--gb-font-mono);
+}
+
+/* ── Kite tokens → GitBook palette (theme-tokens.css) ── */
+/* The --gb-* values switch on data-theme, so one mapping covers both themes. */
+:root {
+  --hd-background: var(--gb-bg);
+  --hd-foreground: var(--gb-text);
+  --hd-muted: var(--gb-surface);
+  --hd-muted-foreground: var(--gb-muted);
+  --hd-border: var(--gb-border);
+  --hd-border-bright: var(--gb-border-strong);
+  --hd-surface: var(--gb-surface);
+  --hd-surface-hover: var(--gb-surface-2);
+  --hd-surface-active: var(--gb-border);
+  --hd-accent: var(--gb-accent);
+  --hd-accent-muted: var(--gb-accent-hover);
+  --hd-accent-foreground: var(--gb-on-accent);
+  --hd-accent-subtle: var(--gb-accent-soft);
+  --hd-success: var(--gb-success);
+  --hd-warning: var(--gb-warning);
+  --hd-error: var(--gb-danger);
+  --hd-info: var(--gb-info);
+  --hd-method-get: var(--gb-success);
+  --hd-method-post: var(--gb-info);
+  --hd-method-put: var(--gb-accent);
+  --hd-method-patch: var(--gb-warning);
+  --hd-method-delete: var(--gb-danger);
+  --hd-method-head: var(--gb-tok-lit);
+  --hd-method-options: var(--gb-muted);
+  --hd-syntax-key: var(--gb-tok-key);
+  --hd-syntax-string: var(--gb-tok-str);
+  --hd-syntax-number: var(--gb-tok-num);
+  --hd-syntax-bool: var(--gb-tok-lit);
+  --hd-syntax-null: var(--gb-muted);
+}
+
+/* ── Base styles ───────────────────────────────── */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--hd-background);
+  color: var(--hd-foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--gb-accent) 25%, transparent);
+  color: var(--gb-text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hd-border-bright); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hd-muted-foreground); }
+* { scrollbar-color: var(--hd-border-bright) transparent; scrollbar-width: thin; }
+
+input, textarea, select, button { font-family: inherit; font-size: inherit; }
+
+input::placeholder, textarea::placeholder {
+  color: var(--hd-muted-foreground);
+  opacity: 0.5;
+}
+
+/* Focus rings */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hd-accent) 40%, transparent),
+              0 0 8px color-mix(in srgb, var(--hd-accent) 8%, transparent);
+}
+
+/* Smooth transitions globally */
+* {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Resize handle hover glow */
+.resize-handle:hover {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--hd-accent) 15%, transparent);
+}
+
+/* Animate new items sliding in */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-in { animation: slideIn 0.2s ease-out; }
+
+/* Pulse for live indicators */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-live { animation: livePulse 2s ease-in-out infinite; }
+
+/* Rust-rendered JSON syntax highlighting follows the theme tokens */
+.json-key { color: var(--hd-syntax-key) !important; }
+.json-string { color: var(--hd-syntax-string) !important; }
+.json-number { color: var(--hd-syntax-number) !important; }
+.json-boolean { color: var(--hd-syntax-bool) !important; }
+.json-null { color: var(--hd-syntax-null) !important; }

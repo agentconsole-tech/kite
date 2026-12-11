@@ -1,0 +1,7 @@
+[package]
+name = "editor-search"
+version = "0.1.0"
+edition = "2021"
+description = "Kite Code's project search and quick-open ranking (E4; placeholder in E0)."
+
+[dependencies]

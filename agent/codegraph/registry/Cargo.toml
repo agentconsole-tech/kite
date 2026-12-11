@@ -1,0 +1,24 @@
+[package]
+name = "codegraph-registry"
+version = "0.1.0"
+edition = "2021"
+description = "Parser registry for Kite's code intelligence."
+
+[dependencies]
+codegraph-parser = { path = "../parser" }
+serde = { version = "1", features = ["derive"] }
+codegraph-parsers-typescript = { path = "../parsers/typescript" }
+codegraph-parsers-csharp = { path = "../parsers/csharp" }
+codegraph-parsers-python = { path = "../parsers/python" }
+codegraph-parsers-kotlin = { path = "../parsers/kotlin" }
+codegraph-parsers-java = { path = "../parsers/java" }
+codegraph-parsers-php = { path = "../parsers/php" }
+codegraph-parsers-rust = { path = "../parsers/rust" }
+codegraph-parsers-go = { path = "../parsers/go" }
+codegraph-parsers-tier2 = { path = "../parsers/tier2", optional = true }
+codegraph-parsers-tier3 = { path = "../parsers/tier3", optional = true }
+
+[features]
+default = []
+tier2 = ["dep:codegraph-parsers-tier2"]
+extra-languages = ["dep:codegraph-parsers-tier3"]

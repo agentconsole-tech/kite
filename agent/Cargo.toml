@@ -1,0 +1,10 @@
+# agent — Kite's AI coding-agent workspace engines (Dashboard / Agents /
+# Connectors sections) as plain Rust libraries.
+#
+# Nothing in this workspace depends on Tauri. The desktop app
+# (`../app/src-tauri`) imports these crates by path and wraps each public
+# fn in a thin `#[tauri::command]` in `src/agent.rs`. Same shape as
+# `../api-client`; see CLAUDE.md / ARCHITECTURE.md.
+[workspace]
+resolver = "2"
+members = ["core", "store", "supervisor", "providers", "runtime", "terminal", "skills", "map"]

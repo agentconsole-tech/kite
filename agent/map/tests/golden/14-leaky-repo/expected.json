@@ -1,0 +1,18 @@
+{
+  "edges": [],
+  "findings": [
+    "cors|server.js:red",
+    "env_committed|.env:red",
+    "secret|config.js|AWS access key|1:red",
+    "secret|config.js|Stripe live key|1:red",
+    "secret|deploy/key.pem|private key|1:red"
+  ],
+  "nodes": [
+    "service:root"
+  ],
+  "routes": {
+    "service:root": [
+      "GET /x"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+Kite
+Copyright 2026 Divyam Verma
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party code under its own licenses:
+- library/editor: derived from Lapce, Apache License 2.0 (see library/editor/LICENSE).
+- org/: behaviour ported from Paperclip (https://github.com/paperclipai/paperclip),
+  MIT License, Copyright (c) 2025 Paperclip AI
+  (see org/NOTICE).

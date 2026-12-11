@@ -1,0 +1,8 @@
+[package]
+name = "agent-skills"
+version = "0.1.0"
+edition = "2021"
+description = "Claude Code-native skills (SKILL.md) for the agent workspace: list, write, delete, suggest."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

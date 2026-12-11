@@ -1,0 +1,8 @@
+{
+  "name": "hooks",
+  "private": true,
+  "dependencies": {
+    "express": "4.19.0",
+    "stripe": "16.0.0"
+  }
+}

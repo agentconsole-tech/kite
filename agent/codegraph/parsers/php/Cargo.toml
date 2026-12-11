@@ -1,0 +1,10 @@
+[package]
+name = "codegraph-parsers-php"
+version = "0.1.0"
+edition = "2021"
+description = "PHP extractor for Kite's code intelligence."
+
+[dependencies]
+codegraph-parser = { path = "../../parser" }
+tree-sitter = "0.25"
+tree-sitter-php = "0.25"

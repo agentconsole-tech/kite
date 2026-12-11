@@ -1,0 +1,38 @@
+/* highlight.js token colors for agent answers, mapped onto Kite's syntax
+   variables so code follows the app's light/dark theme. Scoped to
+   .agent-md (components/agents/markdown.tsx) so nothing else changes. */
+.agent-md .hljs-keyword,
+.agent-md .hljs-selector-tag,
+.agent-md .hljs-meta .hljs-keyword { color: var(--hd-syntax-key); }
+.agent-md .hljs-string,
+.agent-md .hljs-regexp,
+.agent-md .hljs-addition { color: var(--hd-syntax-string); }
+.agent-md .hljs-number,
+.agent-md .hljs-symbol { color: var(--hd-syntax-number); }
+.agent-md .hljs-literal,
+.agent-md .hljs-built_in,
+.agent-md .hljs-type { color: var(--hd-syntax-bool); }
+.agent-md .hljs-comment,
+.agent-md .hljs-quote,
+.agent-md .hljs-deletion { color: var(--hd-muted-foreground); font-style: italic; }
+.agent-md .hljs-title,
+.agent-md .hljs-section,
+.agent-md .hljs-function .hljs-title { color: var(--hd-accent); }
+.agent-md .hljs-attr,
+.agent-md .hljs-attribute,
+.agent-md .hljs-property,
+.agent-md .hljs-variable,
+.agent-md .hljs-template-variable { color: var(--hd-syntax-key); opacity: 0.85; }
+.agent-md .hljs-meta,
+.agent-md .hljs-tag { color: var(--hd-syntax-null); }
+
+/* A fenced block's <code> carries no class when the fence has no language,
+   so it would otherwise pick up the inline-code chip styling. Strip that
+   inside <pre>: the block keeps its own surface, padding and type scale. */
+.agent-md pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+}

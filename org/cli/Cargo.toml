@@ -1,0 +1,28 @@
+[package]
+name = "org-cli"
+version = "0.1.0"
+edition = "2021"
+description = "The kite command line: talks to the running Kite app over its private socket (or a throwaway instance)."
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "kite"
+path = "src/main.rs"
+
+[dependencies]
+org-core = { path = "../core" }
+org-store = { path = "../store" }
+org-engine = { path = "../engine" }
+org-api = { path = "../api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+async-trait = "0.1"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

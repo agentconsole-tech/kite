@@ -1,0 +1,17 @@
+{
+  "edges": [],
+  "findings": [
+    "open_route|r.js:amber"
+  ],
+  "nodes": [
+    "service:root"
+  ],
+  "routes": {
+    "service:root": [
+      "DELETE /users/:id",
+      "GET /users",
+      "POST /users",
+      "PUT /v1/x"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+plan/agent/screenshot/
+
+# Read-only upstream clones used as behaviour references (never commit)
+reference/
+
+*.env
+
+# Build outputs
+dist/
+build/
+target/
+*.tsbuildinfo
+
+github/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.staging
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Tauri
+app/src-tauri/target/
+# Staged native editor app (built from library/editor)
+app/src-tauri/resources/KiteCode/Kite Code.app/
+# Staged voice sidecar binary (built from voice/, see build-mac.sh)
+app/src-tauri/resources/voice
+
+# Uploads & temp
+uploads/
+temp/
+tmp/
+bin/
+# Test coverage
+coverage/
+
+# Secrets
+*.pem
+*.key
+keys/
+.kite.secrets.json
+firebase-service-account*.json
+.kite/

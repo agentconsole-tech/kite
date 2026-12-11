@@ -1,0 +1,9 @@
+[package]
+name = "sqlite"
+version = "0.1.0"
+edition = "2024"
+description = "Just the SQLite client - opening a local file and proving it's alive. No episodes/facts/patterns here yet, see lib.rs for why."
+
+[dependencies]
+rusqlite = { version = "0.31", features = ["bundled"] }
+anyhow = "1"

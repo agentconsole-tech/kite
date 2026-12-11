@@ -1,0 +1,1 @@
+2bcfaafa9ff0a3a94f78e3af2f135ffde5bb2d79b08e83a50dbc450b0d20ddae  onnxruntime/onnxruntime-osx-arm64-1.20.0.tgz

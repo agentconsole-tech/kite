@@ -1,0 +1,12 @@
+{
+  "edges": [],
+  "findings": [
+    "env_committed|.env.production:amber"
+  ],
+  "nodes": [
+    "service:root"
+  ],
+  "routes": {
+    "service:root": []
+  }
+}

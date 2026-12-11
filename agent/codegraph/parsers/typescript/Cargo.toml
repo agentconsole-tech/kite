@@ -1,0 +1,10 @@
+[package]
+name = "codegraph-parsers-typescript"
+version = "0.1.0"
+edition = "2021"
+description = "TypeScript/JavaScript extractor for Kite's code intelligence."
+
+[dependencies]
+codegraph-parser = { path = "../../parser" }
+tree-sitter = "0.25"
+tree-sitter-typescript = "0.23"

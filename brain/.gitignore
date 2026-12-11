@@ -1,0 +1,7 @@
+/target
+/data
+/models/*.bin
+/models/*.gguf
+.DS_Store
+/temp/
+.env

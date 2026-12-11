@@ -1,0 +1,19 @@
+{
+  "edges": [
+    [
+      "service:apps/site",
+      "store:supabase",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "public_bucket|avatars:amber",
+    "public_bucket|logos:amber",
+    "public_bucket|uploads:amber"
+  ],
+  "nodes": [
+    "service:apps/site",
+    "store:supabase"
+  ],
+  "routes": {}
+}

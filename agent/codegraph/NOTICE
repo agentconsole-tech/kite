@@ -1,0 +1,8 @@
+Kite's code intelligence engine follows the behaviour of CodeGraph
+(https://github.com/codegraph-ai/CodeGraph), Apache-2.0.
+The Rust code in this directory is an independent implementation;
+no CodeGraph source code is copied. Each module's //! doc names the
+CodeGraph tool or behaviour it follows.
+
+Reference pin: v0.21.0, commit 590c2ca7dd7b37bd1d41caf45fac535b6522f969.
+Port record: ../../plan/codegraph/UPSTREAM.md

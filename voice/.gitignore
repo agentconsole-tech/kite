@@ -1,0 +1,4 @@
+/target
+/models/moonshine-base/
+.DS_Store
+.env

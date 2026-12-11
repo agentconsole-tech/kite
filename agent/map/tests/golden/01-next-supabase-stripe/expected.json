@@ -1,0 +1,30 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:supabase",
+      "imported"
+    ],
+    [
+      "service:root",
+      "vendor:stripe",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "open_route|src/app/(shop)/api/items/[id]/route.ts:amber",
+    "rls|orders:red"
+  ],
+  "nodes": [
+    "service:root",
+    "store:supabase",
+    "vendor:stripe"
+  ],
+  "routes": {
+    "service:root": [
+      "DELETE /api/items/:id",
+      "GET /api/items/:id",
+      "POST /api/checkout"
+    ]
+  }
+}

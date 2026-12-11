@@ -1,0 +1,7 @@
+# voice — local speech-to-text for Kite (Moonshine Base via ONNX Runtime,
+# in-process), served over a tiny HTTP API so the model and the ONNX
+# Runtime binary stay out of the Kite app. The app spawns it as a sidecar
+# (see app/src-tauri/src/voice.rs). Everything else Brain does runs inside the app.
+[workspace]
+resolver = "3"
+members = ["stt", "server"]

@@ -1,0 +1,3 @@
+# Vendored floem-editor-core: keep upstream formatting (rustfmt defaults) so the code stays
+# byte-identical to lapce/floem and real local changes are visible in diffs.
+max_width = 100

@@ -1,0 +1,10 @@
+[package]
+name = "codegraph-parsers-python"
+version = "0.1.0"
+edition = "2021"
+description = "Python extractor for Kite's code intelligence."
+
+[dependencies]
+codegraph-parser = { path = "../../parser" }
+tree-sitter = "0.25"
+tree-sitter-python = "0.25"

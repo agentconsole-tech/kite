@@ -1,0 +1,10 @@
+[package]
+name = "codegraph-parsers-kotlin"
+version = "0.1.0"
+edition = "2021"
+description = "Kotlin extractor for Kite's code intelligence."
+
+[dependencies]
+codegraph-parser = { path = "../../parser" }
+tree-sitter = "0.25"
+tree-sitter-kotlin-ng = "1.1"

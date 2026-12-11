@@ -1,0 +1,11 @@
+[package]
+name = "api-json"
+version = "0.1.0"
+edition = "2021"
+description = "JSON engine: simd-json tree parse, JSONPath, pretty-print + highlight, structural diff."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+simd-json = "0.14"
+jsonpath-rust = "0.7"

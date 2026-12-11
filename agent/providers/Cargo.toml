@@ -1,0 +1,11 @@
+[package]
+name = "agent-providers"
+version = "0.1.0"
+edition = "2021"
+description = "Agent CLI adapters (Claude Code, OpenCode): detect, build the per-turn command, parse output into agent_core::AgentEvent."
+
+[dependencies]
+agent-core = { path = "../core" }
+agent-supervisor = { path = "../supervisor" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

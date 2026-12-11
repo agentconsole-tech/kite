@@ -1,0 +1,10 @@
+{
+  "name": "shop",
+  "private": true,
+  "dependencies": {
+    "next": "15.0.0",
+    "react": "19.0.0",
+    "@supabase/ssr": "0.5.0",
+    "stripe": "16.0.0"
+  }
+}

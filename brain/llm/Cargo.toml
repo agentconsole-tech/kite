@@ -1,0 +1,20 @@
+[package]
+name = "llm"
+version = "0.1.0"
+edition = "2024"
+description = "Plug-and-play LLM client contract. Nothing in here knows what a 'memory' or a 'fact' is — just a trait for asking a model a question, plus an implementation that runs the installed agent CLI (Claude Code, …)."
+
+[dependencies]
+async-trait = "0.1"
+anyhow = "1"
+# The agent workspace's provider registry: finds the installed agent CLI
+# and knows how to run it and parse its output (`AgentClient`).
+agent-core = { path = "../../agent/core" }
+agent-providers = { path = "../../agent/providers" }
+# `sync` for `UnboundedSender<String>` in `LlmClient::chat_stream`'s
+# signature; `process` + `io-util` for spawning the CLI and reading its
+# stdout line by line. No `rt-*` feature: callers bring their own runtime.
+tokio = { version = "1", features = ["sync", "process", "io-util"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

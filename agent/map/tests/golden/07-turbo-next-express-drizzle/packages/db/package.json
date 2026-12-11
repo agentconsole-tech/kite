@@ -1,0 +1,8 @@
+{
+  "name": "@acme/db",
+  "private": true,
+  "dependencies": {
+    "drizzle-orm": "0.30.0",
+    "postgres": "3.4.0"
+  }
+}

@@ -1,0 +1,7 @@
+[package]
+name = "editor-lsp"
+version = "0.1.0"
+edition = "2021"
+description = "Kite Code's language-server manager (E5; placeholder in E0)."
+
+[dependencies]

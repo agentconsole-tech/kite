@@ -1,0 +1,21 @@
+[package]
+name = "org-store"
+version = "0.1.0"
+edition = "2021"
+description = "SQLite persistence for the org engine: orgs, agents, goals, projects, tasks, approvals, runs, costs, budgets, Ledger."
+
+[dependencies]
+org-core = { path = "../core" }
+# Routine schedules are agent-core Recurrence values.
+agent-core = { path = "../../agent/core" }
+# Must match agent-store / brain / people: the app links one bundled SQLite.
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = "0.4"
+uuid = { version = "1", features = ["v4"] }
+# Webhook receipts keep a hash of each accepted signature.
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+rusqlite = { version = "0.31", features = ["bundled"] }

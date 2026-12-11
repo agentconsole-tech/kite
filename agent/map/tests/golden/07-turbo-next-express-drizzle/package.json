@@ -1,0 +1,12 @@
+{
+  "name": "acme",
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "turbo": "2.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

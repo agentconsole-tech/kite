@@ -1,0 +1,19 @@
+[package]
+name = "codegraph-spike"
+version = "0.1.0"
+edition = "2021"
+description = "CG1 spike: walk a directory, parse TypeScript and C#, print graph counts."
+
+[[bin]]
+name = "codegraph-spike"
+path = "src/main.rs"
+
+[dependencies]
+codegraph-core = { path = "../core" }
+codegraph-parser = { path = "../parser" }
+codegraph-registry = { path = "../registry", features = ["tier2", "extra-languages"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"

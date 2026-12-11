@@ -1,0 +1,12 @@
+[package]
+name = "editor-core"
+version = "0.1.0"
+edition = "2021"
+description = "Kite Code's UI-free editor primitives: root paths, file read/write, policy."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+hex = "0.4"
+notify = "6"
+org-core = { path = "../../org/core" }

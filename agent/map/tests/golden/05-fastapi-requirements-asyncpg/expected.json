@@ -1,0 +1,20 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:postgres",
+      "imported"
+    ]
+  ],
+  "findings": [],
+  "nodes": [
+    "service:root",
+    "store:postgres"
+  ],
+  "routes": {
+    "service:root": [
+      "GET /items",
+      "POST /items"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "store:postgres",
+      "declared"
+    ]
+  ],
+  "findings": [],
+  "nodes": [
+    "service:root",
+    "store:postgres"
+  ],
+  "routes": {
+    "service:root": [
+      "ANY /api/auth/*nextauth",
+      "ANY /api/posts",
+      "ANY /api/posts/:id"
+    ]
+  }
+}

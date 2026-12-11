@@ -1,0 +1,10 @@
+[package]
+name = "api-http"
+version = "0.1.0"
+edition = "2021"
+description = "HTTP request engine (pooled reqwest client, HTTP/2, per-request redirect/TLS/proxy overrides)."
+
+[dependencies]
+api-json = { path = "../json" }
+reqwest = { version = "0.12", features = ["json", "cookies", "gzip", "brotli", "deflate", "rustls-tls", "http2"] }
+serde = { version = "1", features = ["derive"] }

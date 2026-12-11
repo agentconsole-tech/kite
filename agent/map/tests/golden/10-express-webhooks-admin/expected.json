@@ -1,0 +1,23 @@
+{
+  "edges": [
+    [
+      "service:root",
+      "vendor:stripe",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "open_route|admin.js:amber"
+  ],
+  "nodes": [
+    "service:root",
+    "vendor:stripe"
+  ],
+  "routes": {
+    "service:root": [
+      "DELETE /admin/users/:id",
+      "POST /webhook",
+      "PUT /admin/config"
+    ]
+  }
+}

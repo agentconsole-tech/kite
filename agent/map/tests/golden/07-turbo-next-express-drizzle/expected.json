@@ -1,0 +1,36 @@
+{
+  "edges": [
+    [
+      "service:apps/api",
+      "store:postgres",
+      "imported"
+    ],
+    [
+      "service:apps/api",
+      "vendor:stripe",
+      "imported"
+    ],
+    [
+      "service:apps/web",
+      "store:postgres",
+      "imported"
+    ]
+  ],
+  "findings": [
+    "open_route|apps/web/app/api/signup/route.ts:amber"
+  ],
+  "nodes": [
+    "service:apps/api",
+    "service:apps/web",
+    "store:postgres",
+    "vendor:stripe"
+  ],
+  "routes": {
+    "service:apps/api": [
+      "POST /charge"
+    ],
+    "service:apps/web": [
+      "POST /api/signup"
+    ]
+  }
+}
