@@ -43,7 +43,8 @@ pnpm-debug.log*
 
 # Tauri
 app/src-tauri/target/
-# Staged native editor app (built from library/editor)
+# Staged native editor app (built from library/editor). Only release builds bundle it:
+# `pnpm tauri:build:macos` in app/ adds src-tauri/tauri.release.macos.conf.json.
 app/src-tauri/resources/KiteCode/Kite Code.app/
 # Staged voice sidecar binary (built from voice/, see build-mac.sh)
 app/src-tauri/resources/voice

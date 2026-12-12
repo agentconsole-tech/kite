@@ -42,7 +42,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk1OEJFMzdBRjJCMzA0QUIKUldTckJMUHlldU9MbGJ5Mk1xTGVJYmd2R2tJMFQ1dXVUNFFwUW93OHZBTm90eVRqZ0NGT3pPUGgK",
       "endpoints": [
-        "https://github.com/velm-in/kite/releases/latest/download/latest.json"
+        "https://github.com/agentconsole-tech/kite/releases/latest/download/latest.json"
       ],
       "dialog": true
     }

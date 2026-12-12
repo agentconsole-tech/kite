@@ -10,7 +10,9 @@
     "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit && node scripts/check-org-docs.mjs && node scripts/check-type-scale.mjs",
-    "check:docs": "node scripts/check-org-docs.mjs"
+    "check:docs": "node scripts/check-org-docs.mjs",
+    "licenses:gen": "node scripts/gen-licenses.mjs",
+    "tauri:build:macos": "tauri build --config src-tauri/tauri.release.macos.conf.json"
   },
   "dependencies": {
     "@radix-ui/react-collapsible": "^1.1.12",
